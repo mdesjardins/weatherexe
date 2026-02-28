@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main>
+        <h1>Weather Forecast</h1>
+        <p>Requesting your location to show the weather...</p>
+    </main>
+    <script>
+        // Minimal JavaScript to request location on page load
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    window.location.href = "/weather?lat=" + position.coords.latitude + "&lon=" + position.coords.longitude;
+                },
+                function() {
+                    window.location.href = "/no-location";
+                }
+            );
+        } else {
+            window.location.href = "/no-location";
+        }
+    </script>
+</body>
+</html>
+

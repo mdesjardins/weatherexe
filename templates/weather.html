@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <main>
+        <section class="current-weather">
+            <h2><span class="title">Current Conditions in {{ location.city }}, {{ location.region }}</span></h2>
+            {% if weather.current %}<h1>
+                <div class="temperature-container">
+                    <pre class="temperature">
+{{ (weather.current.temperature_2m | round | int | render_number | append_units) }}
+                    </pre>
+                    <p class="feels-like"><span class="weather-datum">Feels like:</span> {{ weather.current.apparent_temperature | round | int }}{{ weather.current_units.apparent_temperature }}</p>
+                </div>
+                <div class="other-conditions">
+                    <p class="weather-description">{{ weather.current.weather_description }}</p>
+                    <p class="humidity"><span class="weather-datum">Humidity:</span> {{ weather.current.relative_humidity_2m }}{{ weather.current_units.relative_humidity_2m }}</p>
+                    {% if weather.current.precipitation > 0 %}
+                    <p class="precipitation"><span class="weather-datum">Precipitation:</span> {{ weather.current.precipitation }}{{ weather.current_units.precipitation }}</p>
+                    {% endif %}
+                    <p class="wind"><span class="weather-datum">Wind:</span> {{ weather.current.wind_speed_10m }}{{ weather.current_units.wind_speed_10m }} {{ weather.current.wind_direction_10m | degrees_to_compass }}</p>
+                </div>
+                {% endif %}
+        </section>
+        <div class="forecast-grid">
+            <section class="forecast hourly-forecast">
+                <h2><span class="title">12-Hour Forecast</span></h2>
+                <ul>
+                    {% for i in range(weather.hourly.time|length) %}
+                    <li>
+                        <time datetime="{{ weather.hourly.time[i] }}">{{ weather.hourly.time[i] | format_hour }}</time>
+                        <p class="weather-description">{{ weather.hourly.weather_description[i] }}</p>
+                        <span class="temps">
+                            {{ weather.hourly.temperature_2m[i] | round | int }}{{ weather.hourly_units.temperature_2m }}
+                            (feels {{ weather.hourly.apparent_temperature[i] | round | int }}°)
+                        </span>
+                        <span class="details">
+                            {% if weather.hourly.precipitation_probability[i] > 0 %}
+                            Precip: {{ weather.hourly.precipitation_probability[i] }}{{ weather.hourly_units.precipitation_probability }}
+                            {% endif %}
+                            Wind: {{ weather.hourly.wind_speed_10m[i] | round | int }}{{ weather.hourly_units.wind_speed_10m }} {{ weather.hourly.wind_direction_10m[i] | degrees_to_compass }}
+                        </span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            <section class="forecast daily-forecast">
+                <h2><span class="title">7-Day Forecast</span></h2>
+                <ul>
+                    {% for i in range(weather.daily.time|length) %}
+                    <li>
+                        <time datetime="{{ weather.daily.time[i] }}">{{ weather.daily.time[i] | format_date }}</time>
+                        <p class="weather-description">{{ weather.daily.weather_description[i] }}</p>
+                        <span class="temps">
+                            {{ weather.daily.temperature_2m_max[i] | round | int }}{{ weather.daily_units.temperature_2m_max }}
+                            <span class="high-low-separator">/</span>
+                            {{ weather.daily.temperature_2m_min[i] | round | int }}{{ weather.daily_units.temperature_2m_min }}
+                            (feels {{ weather.daily.apparent_temperature_max[i] | round | int }}°)
+                        </span>
+                        <span class="details">
+                            {% if weather.daily.precipitation_probability_max[i] > 0 %}
+                            Precip: {{ weather.daily.precipitation_probability_max[i] }}{{ weather.daily_units.precipitation_probability_max }}
+                            {% endif %}
+                            {% if weather.daily.uv_index_max[i] %}
+                            UV: {{ weather.daily.uv_index_max[i] | round(1) }}
+                            {% endif %}
+                            Wind: {{ weather.daily.wind_speed_10m_max[i] | round | int }}{{ weather.daily_units.wind_speed_10m_max }}
+                        </span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>

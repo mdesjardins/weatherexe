@@ -1,0 +1,14 @@
+[project]
+name = "weatherexe"
+version = "0.1.0"
+description = "A simple Flask weather application"
+requires-python = ">=3.11"
+dependencies = [
+    "Flask>=3.0.0",
+    "requests>=2.31.0",
+    "gunicorn>=21.2.0",
+]
+
+[tool.uv]
+dev-dependencies = []
+

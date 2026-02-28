@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.geodatasource.com)",
+      "WebSearch",
+      "WebFetch(domain:docs.locationiq.com)",
+      "WebFetch(domain:open-meteo.com)"
+    ]
+  }
+}

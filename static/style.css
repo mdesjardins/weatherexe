@@ -1,0 +1,214 @@
+/* CSS Reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* DOS CGA Colors */
+:root {
+    --color-black: #000000;
+    --color-blue: #0000aa;
+    --color-green: #00aa00;
+    --color-cyan: #00aaaa;
+    --color-red: #aa0000;
+    --color-magenta: #aa00aa;
+    --color-brown: #aa5500;
+    --color-light-gray: #aaaaaa;
+    --color-dark-gray: #555555;
+    --color-light-blue: #5555ff;
+    --color-light-green: #55ff55;
+    --color-light-cyan: #55ffff;
+    --color-light-red: #ff5555;
+    --color-light-magenta: #ff55ff;
+    --color-light-brown: #ffff55;
+    --color-white: #ffffff;
+}
+
+:root {
+    --primary-color: var(--color-white);
+    --secondary-color: var(--color-light-cyan);
+    --background-color: var(--color-blue);
+    --text-color: var(--color-light-cyan);
+    --border-color: var(--color-light-gray);
+}
+
+@font-face {
+    font-family: "Tandy1000";
+    src: url("Web437_Tandy1K-I_225L-2y.woff") format("woff");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Block";
+    src: url("MidnightLetters-Regular.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    color: var(--text-color);
+    background-color: var(--color-blue);
+    font-family: "Tandy1000", monospace;
+    line-height: 1.6;
+    font-size: 1.6rem;
+}
+
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+h1 {
+    color: var(--color-white);
+}
+
+h2 {
+    color: var(--color-light-brown);
+    margin-top: -2.2rem;
+}
+
+.title {
+    background-color: var(--color-blue);
+    display: inline-block;
+    padding: 0.5rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    font-size: 1.6rem;
+}
+
+p {
+    margin-bottom: 0.5rem;
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+.temperature-container {
+    padding: 0.5em 1.2em;
+}
+
+.temperature {
+    color: var(--color-light-brown);
+    font-size: 1rem;
+    line-height: 1rem;
+    margin: 1rem 0;
+}
+
+ul {
+    list-style: none;
+}
+
+li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-light-gray);
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+time {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.temps {
+    display: block;
+    color: var(--color-dark-yellow);
+}
+
+.error-message {
+    padding: 1rem;
+    background-color: #fee;
+    border-left: 4px solid #c33;
+    color: #c33;
+    margin: 1rem 0;
+    border-radius: 4px;
+}
+
+.error a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.error a:hover {
+    text-decoration: underline;
+}
+
+section {
+    border-bottom: 5px double var(--color-light-cyan);
+    border-left: 3px solid var(--color-light-cyan);
+    border-right: 3px solid var(--color-light-cyan);
+    border-top: 5px double var(--color-light-cyan);
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+    padding: 0.5rem;
+}
+
+.current-weather h1 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.temperature-container {
+    flex: 0 1 auto;
+    min-width: 200px;
+}
+
+.feels-like {
+    color: var(--color-light-cyan);
+}
+
+.other-conditions {
+    color: var(--color-light-cyan);
+    flex: 1 1 auto;
+    min-width: 250px;
+    padding: 1.5rem;
+}
+
+strong {
+    color: var(--color-white);
+}
+
+.weather-datum {
+    color: var(--color-light-gray);
+}
+
+.current-weather .weather-description {
+    color: var(--color-white);
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.forecast-grid time {
+    color: var(--color-white);
+}
+
+@media (max-width: 768px) {
+    .forecast-grid {
+        grid-template-columns: 1fr;
+    }
+}
